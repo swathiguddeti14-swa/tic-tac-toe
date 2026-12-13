@@ -1,0 +1,173 @@
+/* ==========================================================
+   Tic Tac Toe - chalkboard theme
+   ========================================================== */
+
+/* ---------- 1. Design tokens (colors, fonts) ----------
+   Change these values to re-theme the whole game quickly. */
+:root {
+  --board-bg: #1f3a34;      /* deep green chalkboard */
+  --board-bg-dark: #162b26; /* darker edge for the vignette */
+  --chalk: #edefe8;         /* white chalk: text and grid lines */
+  --chalk-dim: #9fb3ab;     /* faded chalk: secondary text */
+  --x-color: #f2b84b;       /* yellow chalk for X */
+  --o-color: #7fd1c7;       /* teal chalk for O */
+  --win-bg: rgba(237, 239, 232, 0.12);
+
+  --font: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive, sans-serif;
+}
+
+/* ---------- 2. Reset and page layout ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* center vertically */
+  justify-content: center;  /* center horizontally */
+  padding: 1.5rem;
+  font-family: var(--font);
+  color: var(--chalk);
+  background: radial-gradient(circle at 50% 35%, var(--board-bg), var(--board-bg-dark));
+}
+
+.game {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 3. Status message ---------- */
+.status {
+  font-size: 1.5rem;
+  min-height: 2.2rem;       /* keeps layout from jumping when text changes */
+  margin-bottom: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+/* The JavaScript adds these classes to color the message. */
+.status.turn-x { color: var(--x-color); }
+.status.turn-o { color: var(--o-color); }
+.status.finished { color: var(--chalk); }
+
+/* ---------- 4. The board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;      /* always a perfect square, on any screen */
+  margin-bottom: 1.75rem;
+}
+
+.cell {
+  /* Reset default button look */
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+
+  /* Big symbol centered in the cell */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(3.5rem, 18vw, 6rem);
+  line-height: 1;
+
+  /* Grid lines: draw lines only BETWEEN cells, not around the outside */
+  border-right: 3px solid var(--chalk);
+  border-bottom: 3px solid var(--chalk);
+
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* Remove the outer lines so it looks like the classic # grid */
+.cell:nth-child(3n) { border-right: none; }
+.cell:nth-child(n + 7) { border-bottom: none; }
+
+/* Hover: only on empty cells (they are not disabled) */
+.cell:not(:disabled):hover {
+  background-color: var(--win-bg);
+  transform: scale(0.96);
+}
+
+/* Visible keyboard focus for accessibility */
+.cell:focus-visible,
+.restart:focus-visible {
+  outline: 3px dashed var(--chalk);
+  outline-offset: -6px;
+}
+
+/* Filled cells can't be clicked again */
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+/* Symbol colors (the JavaScript adds .x or .o) */
+.cell.x { color: var(--x-color); }
+.cell.o { color: var(--o-color); }
+
+/* Pop-in animation when a symbol is placed */
+.cell.placed {
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Highlight the three winning cells */
+.cell.win {
+  background-color: var(--win-bg);
+}
+
+/* ---------- 5. Restart button ---------- */
+.restart {
+  font-family: inherit;
+  font-size: 1.35rem;
+  color: var(--chalk);
+  background: transparent;
+  border: 2px solid var(--chalk);
+  border-radius: 12px 4px 12px 4px; /* slightly hand-drawn look */
+  padding: 0.6rem 1.6rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.restart:hover {
+  background-color: var(--chalk);
+  color: var(--board-bg);
+  transform: translateY(-2px);
+}
+
+.restart:active {
+  transform: translateY(0);
+}
+
+/* ---------- 6. Responsive tweaks ---------- */
+@media (max-width: 400px) {
+  .cell {
+    border-width: 2px;
+  }
+  .status {
+    font-size: 1.3rem;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

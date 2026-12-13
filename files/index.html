@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+
+  <!-- Optional handwriting font. If you're offline, the fallback fonts in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <!-- Link our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game">
+    <h1 class="title">Tic Tac Toe</h1>
+
+    <!-- Shows whose turn it is, or the result of the game.
+         aria-live makes screen readers announce changes. -->
+    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
+    <!-- The 3x3 board. Each cell is a <button> so it works with mouse, touch and keyboard.
+         data-index is the position in the board array (0 to 8):
+           0 | 1 | 2
+           3 | 4 | 5
+           6 | 7 | 8                                                          -->
+    <section id="board" class="board" aria-label="Tic Tac Toe board">
+      <button class="cell" data-index="0" aria-label="Row 1, column 1"></button>
+      <button class="cell" data-index="1" aria-label="Row 1, column 2"></button>
+      <button class="cell" data-index="2" aria-label="Row 1, column 3"></button>
+      <button class="cell" data-index="3" aria-label="Row 2, column 1"></button>
+      <button class="cell" data-index="4" aria-label="Row 2, column 2"></button>
+      <button class="cell" data-index="5" aria-label="Row 2, column 3"></button>
+      <button class="cell" data-index="6" aria-label="Row 3, column 1"></button>
+      <button class="cell" data-index="7" aria-label="Row 3, column 2"></button>
+      <button class="cell" data-index="8" aria-label="Row 3, column 3"></button>
+    </section>
+
+    <button id="restart" class="restart" type="button">Restart game</button>
+  </main>
+
+  <!-- Link our JavaScript. "defer" waits until the HTML is fully loaded. -->
+  <script src="script.js" defer></script>
+</body>
+</html>
